@@ -1,0 +1,20 @@
+*.iml
+.gradle/
+/.idea/
+.DS_Store
+build/
+/captures
+.externalNativeBuild
+.cxx
+
+# 本地 SDK 路径，因机器而异
+local.properties
+
+# 签名凭据与密钥库，绝不提交
+keystore.properties
+keystore/
+*.jks
+*.keystore
+
+# 本地验证产物（PDF 对比样本、截图、临时渲染结果）
+.worktmp/

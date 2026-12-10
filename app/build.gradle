@@ -1,0 +1,85 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.phoneprint.app'
+    compileSdk 33
+    ndkVersion "25.2.9519653"
+
+    defaultConfig {
+        applicationId "com.phoneprint.app"
+        minSdk 24
+        targetSdk 33
+        versionCode 19
+        versionName "2.9"
+
+        ndk {
+            // 真机（ARM）与模拟器（x86_64）都带上
+            abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
+        }
+
+        // 上架前改成真实的源码仓库地址（GPL-3.0 要求提供对应源码）
+        buildConfigField "String", "SOURCE_URL", "\"https://github.com/phoneprint/phoneprint\""
+        externalNativeBuild {
+            cmake {
+                cppFlags ''
+                arguments '-DANDROID_STL=none'
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'src/main/jni/CMakeLists.txt'
+            version '3.22.1'
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // 签名凭据从 keystore.properties 读取；该文件不入库（见 .gitignore）
+            if (rootProject.file('keystore.properties').exists()) {
+                def props = new Properties()
+                rootProject.file('keystore.properties').withInputStream { props.load(it) }
+                signingConfigs {
+                    release {
+                        storeFile rootProject.file(props.storeFile)
+                        storePassword props.storePassword
+                        keyAlias props.keyAlias
+                        keyPassword props.keyPassword
+                    }
+                }
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE', 'META-INF/LICENSE.txt',
+                         'META-INF/NOTICE', 'META-INF/NOTICE.txt', 'META-INF/versions/**']
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    // Apache POI 3.17：完整解析 .doc（HWPF），不依赖 log4j 与 java.nio.file
+    implementation files('libs/poi-3.17.jar', 'libs/poi-scratchpad-3.17.jar',
+            'libs/commons-codec-1.10.jar', 'libs/commons-collections4-4.1.jar')
+}

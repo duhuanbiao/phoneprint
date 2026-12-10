@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 应用名：桌面图标、任务切换器、设置里的应用信息都用它 -->
+    <string name="app_name">手机打印</string>
+</resources>

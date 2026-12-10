@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="gutter">20dp</dimen>
+    <dimen name="card_radius">18dp</dimen>
+    <dimen name="control_radius">12dp</dimen>
+</resources>
