@@ -19,8 +19,8 @@ android {
             abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64'
         }
 
-        // 上架前改成真实的源码仓库地址（GPL-3.0 要求提供对应源码）
-        buildConfigField "String", "SOURCE_URL", "\"https://github.com/phoneprint/phoneprint\""
+        // 源码仓库地址：GPL-3.0 要求把对应源码提供给使用者，App 内「开源许可」页会展示
+        buildConfigField "String", "SOURCE_URL", "\"https://github.com/duhuanbiao/phoneprint\""
         externalNativeBuild {
             cmake {
                 cppFlags ''

@@ -48,6 +48,8 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 `app/src/main/jni/` 下的 XQX 编码与 JBIG 压缩来自 [foo2zjs](https://github.com/OpenPrinting/foo2zjs) 和
 [jbigkit](https://www.cl.cam.ac.uk/~mgk25/jbigkit/)，均为 GPL-2.0-or-later，声明见 `jni/NOTICE.md`。
 
+解析 `.doc` 用了 Apache POI 3.17 及相关 commons 组件（Apache-2.0），jar 放在 `app/libs/`。
+
 `app/src/main/assets/fonts/` 里的字体（微软雅黑、宋体、黑体等）版权归各字体厂商所有，
 **不在 GPL-3.0 覆盖范围内**。它们的存在只是为了让 Word/PPT 渲染尽量贴近原文。
 自行分发或商用前，请先确认已获得授权，或换成思源黑体这类开源字体。

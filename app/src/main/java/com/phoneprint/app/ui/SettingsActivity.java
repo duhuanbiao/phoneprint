@@ -115,7 +115,8 @@ public class SettingsActivity extends Activity {
                 + "使用的开源组件：\n"
                 + "· jbigkit（Markus Kuhn）GPL-2.0\n"
                 + "· foo2zjs / foo2xqx（Rick Richardson）GPL-2.0\n"
-                + "· 其余代码为本项目原创，无第三方 SDK";
+                + "· Apache POI 3.17、Commons Codec、Commons Collections4（Apache-2.0）\n"
+                + "· 其余代码为本项目原创";
         new AlertDialog.Builder(this)
                 .setTitle("开源许可与隐私")
                 .setMessage(text)
