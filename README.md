@@ -5,6 +5,8 @@
 支持 PDF、Word、PPT、图片、网页和纯文本。走标准的 IPP/2.0 协议（AirPrint / Mopria 用的同一套），
 2013 年以后绝大多数网络打印机都能直接用。
 
+安装包见 [Releases](https://github.com/duhuanbiao/phoneprint/releases)，Android 7.0 以上。
+
 ## 功能
 
 - **PDF 直传**：保留矢量文字，不是转成图片再发
