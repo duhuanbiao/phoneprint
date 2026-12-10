@@ -5,8 +5,6 @@
 支持 PDF、Word、PPT、图片、网页和纯文本。走标准的 IPP/2.0 协议（AirPrint / Mopria 用的同一套），
 2013 年以后绝大多数网络打印机都能直接用。
 
-![首页](screenshots/01-home.png)
-
 ## 功能
 
 - **PDF 直传**：保留矢量文字，不是转成图片再发
@@ -17,10 +15,6 @@
 - **打印机管理**：mDNS 自动发现、CUPS 队列发现、手动添加 IP、测试页
 - **RAW 9100 直连**：内置 XQX / ZJS 驱动，支持 HP LaserJet M1132/M1136 这类主机型打印机
 - **兜底**：导出 PDF 交给系统打印服务
-
-| 预览 | 选项 | 网页 |
-| --- | --- | --- |
-| ![](screenshots/02-pdf-preview.png) | ![](screenshots/03-options.png) | ![](screenshots/04-web.png) |
 
 ## 构建
 
