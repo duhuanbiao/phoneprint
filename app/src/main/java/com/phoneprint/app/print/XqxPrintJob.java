@@ -92,6 +92,8 @@ public final class XqxPrintJob {
                         break;
                     } catch (OutOfMemoryError oom) {
                         callback.onStage("内存不足，降低到 " + candidate + " dpi 重试…", 0.1f);
+                    } catch (RuntimeException e) {
+                        throw new Exception("第 " + (i + 1) + " 页渲染失败：" + e, e);
                     }
                 }
                 if (raster == null) throw new Exception("页面渲染失败：内存不足");
@@ -199,7 +201,7 @@ public final class XqxPrintJob {
             for (int y = 0; y < h; y++) {
                 bitmap.getPixels(row, 0, w, 0, y, w, 1);
                 int base = y * bpl;
-                int[] bayerRow = BAYER4[(y & 3) * 4];
+                int[] bayerRow = BAYER4[y & 3];
                 for (int x = 0; x < w; x++) {
                     int c = row[x];
                     int lum = (((c >> 16) & 0xFF) * 77 + ((c >> 8) & 0xFF) * 151 + (c & 0xFF) * 28) >> 8;
